@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="title description">
+  <title id="title">Crescent crossbody bag - demo illustration</title>
+  <desc id="description">Original code-drawn demo illustration of a plum crescent crossbody bag. Not a product photograph.</desc>
+  <rect width="800" height="600" fill="#F4EEF5"/>
+  <ellipse cx="400" cy="285" rx="195" ry="180" fill="#E8DCEB"/>
+  <rect x="40" y="32" width="202" height="30" rx="15" fill="#fff"/>
+  <text x="57" y="51" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#466071">BIDSQUARE / DEMO</text>
+  <ellipse cx="400" cy="455" rx="155" ry="13" fill="#C9C6CC"/>
+  <path d="M285 285 C255 150 545 150 515 285" fill="none" stroke="#64717F" stroke-width="12" stroke-linecap="round"/>
+  <path d="M285 278 C275 240 270 226 267 209 M515 278 C525 240 530 226 533 209" fill="none" stroke="#64717F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M274 292 C310 250 490 250 526 292 L505 397 C480 435 320 435 295 397 Z" fill="#76566F" stroke="#503D54" stroke-width="5"/>
+  <path d="M291 304 C333 277 467 277 509 304 L492 352 C455 379 345 379 308 352 Z" fill="#906D88"/>
+  <path d="M308 352 C352 371 448 371 492 352" fill="none" stroke="#D8B8CF" stroke-width="5"/>
+  <circle cx="400" cy="354" r="13" fill="#D9B66E"/>
+  <path d="M392 354 h16 M400 346 v16" stroke="#76566F" stroke-width="3"/>
+  <text x="43" y="548" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#18394A">Crescent crossbody bag</text>
+  <rect x="570" y="543" width="188" height="27" rx="13" fill="#fff"/>
+  <text x="585" y="561" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#456476">DEMO ILLUSTRATION</text>
+</svg>

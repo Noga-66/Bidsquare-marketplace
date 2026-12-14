@@ -1,0 +1,18 @@
+.env
+/storage/backups/
+/storage/verification/
+/storage/local-runtime/
+.env.*
+!.env.example
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/uploads/*
+!/storage/uploads/.gitkeep
+!/storage/uploads/.htaccess
+/storage/sessions/*
+!/storage/sessions/.gitkeep
+
+# Local deployment diagnostics and database preflight helper.
+/.delivery-preflight.php
+/APACHE_DEPLOYMENT_REVIEW.md
+/STORAGE_ACL_REMEDIATION.md

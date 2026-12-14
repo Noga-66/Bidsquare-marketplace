@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="title description">
+  <title id="title">Woven shopper bag - demo illustration</title>
+  <desc id="description">Original code-drawn demo illustration of a warm ochre woven shopper bag. Not a product photograph.</desc>
+  <rect width="800" height="600" fill="#F7F1E7"/>
+  <ellipse cx="400" cy="285" rx="195" ry="180" fill="#EEE2CA"/>
+  <rect x="40" y="32" width="202" height="30" rx="15" fill="#fff"/>
+  <text x="57" y="51" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#466071">BIDSQUARE / DEMO</text>
+  <ellipse cx="400" cy="456" rx="150" ry="13" fill="#D0C6B4"/>
+  <path d="M333 282 C333 196 378 184 400 184 C422 184 467 196 467 282 M362 282 C362 224 380 216 400 216 C420 216 438 224 438 282" fill="none" stroke="#8A5E36" stroke-width="15"/>
+  <path d="M286 276 L514 276 L488 430 Q400 451 312 430 Z" fill="#B68043" stroke="#80572F" stroke-width="5"/>
+  <path d="M301 301 L499 301 M297 326 L495 326 M293 351 L491 351 M289 376 L487 376 M285 401 L483 401" stroke="#D5AD72" stroke-width="7"/>
+  <path d="M333 279 L321 432 M373 279 L366 441 M413 279 L414 441 M453 279 L459 435" stroke="#93653A" stroke-width="6"/>
+  <path d="M315 292 L492 411 M489 292 L311 411" stroke="#E1C18E" stroke-width="5"/>
+  <text x="43" y="548" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#18394A">Woven shopper bag</text>
+  <rect x="570" y="543" width="188" height="27" rx="13" fill="#fff"/>
+  <text x="585" y="561" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#456476">DEMO ILLUSTRATION</text>
+</svg>

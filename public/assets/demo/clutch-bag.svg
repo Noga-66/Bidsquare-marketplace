@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="title description">
+  <title id="title">Envelope clutch bag - demo illustration</title>
+  <desc id="description">Original code-drawn demo illustration of a compact rose envelope clutch bag. Not a product photograph.</desc>
+  <rect width="800" height="600" fill="#F6EEF0"/>
+  <ellipse cx="400" cy="285" rx="195" ry="180" fill="#EEDCE1"/>
+  <rect x="40" y="32" width="202" height="30" rx="15" fill="#fff"/>
+  <text x="57" y="51" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#466071">BIDSQUARE / DEMO</text>
+  <ellipse cx="400" cy="433" rx="175" ry="13" fill="#D0C3C7"/>
+  <path d="M309 294 C300 211 500 211 491 294" fill="none" stroke="#A7898F" stroke-width="5"/>
+  <path d="M260 294 Q400 269 540 294 L518 405 Q400 432 282 405 Z" fill="#A85F70" stroke="#75424F" stroke-width="5"/>
+  <path d="M263 298 L400 365 L537 298" fill="#C27B89" stroke="#75424F" stroke-width="4"/>
+  <path d="M282 405 L400 344 L518 405" fill="none" stroke="#D89AA2" stroke-width="5"/>
+  <rect x="386" y="351" width="28" height="25" rx="4" fill="#D7B672"/>
+  <circle cx="400" cy="363" r="5" fill="#75424F"/>
+  <path d="M539 296 C574 323 570 379 532 395" fill="none" stroke="#A7898F" stroke-width="4" stroke-dasharray="3 9"/>
+  <text x="43" y="548" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#18394A">Envelope clutch bag</text>
+  <rect x="570" y="543" width="188" height="27" rx="13" fill="#fff"/>
+  <text x="585" y="561" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#456476">DEMO ILLUSTRATION</text>
+</svg>

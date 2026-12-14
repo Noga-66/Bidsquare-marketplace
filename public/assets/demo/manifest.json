@@ -1,0 +1,332 @@
+[
+    {
+        "slug": "headphones",
+        "title": "Studio wireless headphones",
+        "category": "Electronics",
+        "suggested_price_egp": "1490.00",
+        "image": "headphones.png",
+        "vector": "headphones.svg",
+        "alt": "Demo illustration of navy over-ear headphones with soft ear cushions",
+        "demo_label": "DEMO ILLUSTRATION",
+        "width": 800,
+        "height": 600,
+        "attributes": {
+            "style": "Minimalist",
+            "period": "2000s onward",
+            "material": "Metal"
+        }
+    },
+    {
+        "slug": "camera",
+        "title": "Everyday digital camera",
+        "category": "Electronics",
+        "suggested_price_egp": "4250.00",
+        "image": "camera.png",
+        "vector": "camera.svg",
+        "alt": "Demo illustration of a warm gray camera with a large blue lens",
+        "demo_label": "DEMO ILLUSTRATION",
+        "width": 800,
+        "height": 600,
+        "attributes": {
+            "style": "Industrial",
+            "period": "1980s-90s",
+            "material": "Metal"
+        }
+    },
+    {
+        "slug": "watch",
+        "title": "Minimal everyday watch",
+        "category": "Accessories",
+        "suggested_price_egp": "890.00",
+        "image": "watch.png",
+        "vector": "watch.svg",
+        "alt": "Demo illustration of a classic watch with a tan strap and cream dial",
+        "demo_label": "DEMO ILLUSTRATION",
+        "width": 800,
+        "height": 600,
+        "attributes": {
+            "style": "Minimalist",
+            "period": "2000s onward",
+            "material": "Metal"
+        }
+    },
+    {
+        "slug": "desk-lamp",
+        "title": "Adjustable desk lamp",
+        "category": "Home and living",
+        "suggested_price_egp": "720.00",
+        "image": "desk-lamp.png",
+        "vector": "desk-lamp.svg",
+        "alt": "Demo illustration of an olive green adjustable desk lamp",
+        "demo_label": "DEMO ILLUSTRATION",
+        "width": 800,
+        "height": 600,
+        "attributes": {
+            "style": "Minimalist",
+            "period": "2000s onward",
+            "material": "Metal"
+        }
+    },
+    {
+        "slug": "chair",
+        "title": "Contemporary lounge chair",
+        "category": "Home and living",
+        "suggested_price_egp": "2600.00",
+        "image": "chair.png",
+        "vector": "chair.svg",
+        "alt": "Demo illustration of a teal upholstered lounge chair with wooden legs",
+        "demo_label": "DEMO ILLUSTRATION",
+        "width": 800,
+        "height": 600,
+        "attributes": {
+            "style": "Mid-century modern",
+            "period": "1940s-50s",
+            "material": "Fabric",
+            "designer": "Demo Studio"
+        }
+    },
+    {
+        "slug": "backpack",
+        "title": "Canvas daily backpack",
+        "category": "Fashion",
+        "suggested_price_egp": "650.00",
+        "image": "backpack.png",
+        "vector": "backpack.svg",
+        "alt": "Demo illustration of a terracotta canvas backpack with navy details",
+        "demo_label": "DEMO ILLUSTRATION",
+        "width": 800,
+        "height": 600,
+        "attributes": {
+            "style": "Minimalist",
+            "period": "2000s onward",
+            "material": "Fabric"
+        }
+    },
+    {
+        "slug": "sneakers",
+        "title": "Everyday low-top sneakers",
+        "category": "Fashion",
+        "suggested_price_egp": "1250.00",
+        "image": "sneakers.png",
+        "vector": "sneakers.svg",
+        "alt": "Demo illustration of cream and forest green low-top sneakers",
+        "demo_label": "DEMO ILLUSTRATION",
+        "width": 800,
+        "height": 600,
+        "attributes": {
+            "style": "Minimalist",
+            "period": "2000s onward",
+            "material": "Fabric"
+        }
+    },
+    {
+        "slug": "coffee-set",
+        "title": "Ceramic pour-over coffee set",
+        "category": "Home and living",
+        "suggested_price_egp": "980.00",
+        "image": "coffee-set.png",
+        "vector": "coffee-set.svg",
+        "alt": "Demo illustration of a blue ceramic pour-over brewer, carafe and coffee cup",
+        "demo_label": "DEMO ILLUSTRATION",
+        "width": 800,
+        "height": 600,
+        "attributes": {
+            "style": "Scandinavian",
+            "period": "2000s onward",
+            "material": "Ceramic"
+        }
+    },
+    {
+        "slug": "kettle",
+        "title": "Stainless steel kettle",
+        "category": "Home and living",
+        "suggested_price_egp": "1100.00",
+        "image": "kettle.png",
+        "alt": "Demo illustration of a brushed steel kettle with a black lid and handle",
+        "demo_label": "DEMO ILLUSTRATION",
+        "width": 800,
+        "height": 600,
+        "attributes": {
+            "style": "Industrial",
+            "period": "2000s onward",
+            "material": "Metal"
+        }
+    },
+    {
+        "slug": "notebook",
+        "title": "Dotted hardcover notebook",
+        "category": "Books and stationery",
+        "suggested_price_egp": "240.00",
+        "image": "notebook.png",
+        "alt": "Demo illustration of a teal hardcover notebook with dotted pages",
+        "demo_label": "DEMO ILLUSTRATION",
+        "width": 800,
+        "height": 600,
+        "attributes": {
+            "style": "Minimalist",
+            "period": "2000s onward",
+            "material": "Fabric"
+        }
+    },
+    {
+        "slug": "water-bottle",
+        "title": "Insulated steel water bottle",
+        "category": "Sports and outdoors",
+        "suggested_price_egp": "480.00",
+        "image": "water-bottle.png",
+        "alt": "Demo illustration of a sage green insulated water bottle with a dark lid",
+        "demo_label": "DEMO ILLUSTRATION",
+        "width": 800,
+        "height": 600,
+        "attributes": {
+            "style": "Minimalist",
+            "period": "2000s onward",
+            "material": "Metal"
+        }
+    },
+    {
+        "slug": "tote",
+        "title": "Leather-look everyday tote",
+        "category": "Fashion",
+        "suggested_price_egp": "950.00",
+        "image": "tote.png",
+        "alt": "Demo illustration of a caramel tote bag with rolled handles",
+        "demo_label": "DEMO ILLUSTRATION",
+        "width": 800,
+        "height": 600,
+        "attributes": {
+            "style": "Minimalist",
+            "period": "2000s onward",
+            "material": "Leather"
+        }
+    },
+    {
+        "slug": "plant-pot",
+        "title": "Ceramic planter with pothos",
+        "category": "Home and living",
+        "suggested_price_egp": "350.00",
+        "image": "plant-pot.png",
+        "alt": "Demo illustration of a potted green plant in a terracotta pot",
+        "demo_label": "DEMO ILLUSTRATION",
+        "width": 800,
+        "height": 600,
+        "attributes": {
+            "style": "Scandinavian",
+            "period": "2000s onward",
+            "material": "Ceramic"
+        }
+    },
+    {
+        "slug": "sunglasses",
+        "title": "Round tortoiseshell sunglasses",
+        "category": "Accessories",
+        "suggested_price_egp": "620.00",
+        "image": "sunglasses.png",
+        "alt": "Demo illustration of round brown-tinted sunglasses",
+        "demo_label": "DEMO ILLUSTRATION",
+        "width": 800,
+        "height": 600,
+        "attributes": {
+            "style": "Mid-century modern",
+            "period": "1960s-70s",
+            "material": "Metal"
+        }
+    },
+    {
+        "slug": "yoga-mat",
+        "title": "Non-slip yoga mat",
+        "category": "Sports and outdoors",
+        "suggested_price_egp": "540.00",
+        "image": "yoga-mat.png",
+        "alt": "Demo illustration of a rolled periwinkle yoga mat",
+        "demo_label": "DEMO ILLUSTRATION",
+        "width": 800,
+        "height": 600,
+        "attributes": {
+            "style": "Minimalist",
+            "period": "2000s onward",
+            "material": "Fabric"
+        }
+    },
+    {
+        "slug": "laptop-stand",
+        "title": "Aluminium laptop stand",
+        "category": "Electronics",
+        "suggested_price_egp": "780.00",
+        "image": "laptop-stand.png",
+        "alt": "Demo illustration of a silver wedge-shaped laptop stand",
+        "demo_label": "DEMO ILLUSTRATION",
+        "width": 800,
+        "height": 600,
+        "attributes": {
+            "style": "Industrial",
+            "period": "2000s onward",
+            "material": "Metal"
+        }
+    },
+    {
+        "slug": "keyboard",
+        "title": "Compact mechanical keyboard",
+        "category": "Electronics",
+        "suggested_price_egp": "1650.00",
+        "image": "keyboard.png",
+        "alt": "Demo illustration of a dark compact keyboard with light keycaps",
+        "demo_label": "DEMO ILLUSTRATION",
+        "width": 800,
+        "height": 600,
+        "attributes": {
+            "style": "Minimalist",
+            "period": "2000s onward",
+            "material": "Metal"
+        }
+    },
+    {
+        "slug": "wall-clock",
+        "title": "Round wall clock",
+        "category": "Home and living",
+        "suggested_price_egp": "420.00",
+        "image": "wall-clock.png",
+        "alt": "Demo illustration of a round white wall clock with a black frame",
+        "demo_label": "DEMO ILLUSTRATION",
+        "width": 800,
+        "height": 600,
+        "attributes": {
+            "style": "Mid-century modern",
+            "period": "1940s-50s",
+            "material": "Wood",
+            "designer": "Demo Studio"
+        }
+    },
+    {
+        "slug": "record-player",
+        "title": "Vintage-style record player",
+        "category": "Electronics",
+        "suggested_price_egp": "2200.00",
+        "image": "record-player.png",
+        "alt": "Demo illustration of a wooden record player with a black vinyl record",
+        "demo_label": "DEMO ILLUSTRATION",
+        "width": 800,
+        "height": 600,
+        "attributes": {
+            "style": "Mid-century modern",
+            "period": "1960s-70s",
+            "material": "Wood"
+        }
+    },
+    {
+        "slug": "vase",
+        "title": "Hand-thrown ceramic vase",
+        "category": "Home and living",
+        "suggested_price_egp": "600.00",
+        "image": "vase.png",
+        "alt": "Demo illustration of a teal ceramic vase with a narrow neck",
+        "demo_label": "DEMO ILLUSTRATION",
+        "width": 800,
+        "height": 600,
+        "attributes": {
+            "style": "Art Deco",
+            "period": "1920s-30s",
+            "material": "Ceramic"
+        }
+    }
+]

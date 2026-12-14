@@ -1,0 +1,91 @@
+# REVIEW TEMPLATE ONLY - not installed or tested on a hosting server.
+# Replace EVERY CHANGE_ME value before asking the host to validate/apply it.
+# Requires a currently supported Apache 2.4 release with ssl, headers, proxy,
+# proxy_fcgi and dir modules, plus a dedicated supported PHP-FPM pool.
+# Set PHP limits/security in that pool (see APACHE_DEPLOYMENT_REVIEW.md).
+# Missing certificate/socket paths intentionally prevent use as a ready config.
+
+Define BIDSQUARE_HOST CHANGE_ME.example.invalid
+Define BIDSQUARE_ROOT /srv/CHANGE_ME-bidsquare
+Define BIDSQUARE_CERT /etc/ssl/CHANGE_ME-bidsquare/fullchain.pem
+Define BIDSQUARE_KEY /etc/ssl/CHANGE_ME-bidsquare/privkey.pem
+Define BIDSQUARE_PHP_SOCKET /run/php/CHANGE_ME-bidsquare-fpm.sock
+Define BIDSQUARE_ACCESS_LOG /var/log/CHANGE_ME-bidsquare/access.log
+Define BIDSQUARE_ERROR_LOG /var/log/CHANGE_ME-bidsquare/error.log
+
+# Never inherit a common/combined %r log, which includes query strings.
+# No query, referrer, request body, cookie or authorization header is recorded.
+LogFormat "%a %t \"%m %U %H\" %>s %b" bidsquare_query_free
+
+<VirtualHost *:80>
+    ServerName ${BIDSQUARE_HOST}
+    CustomLog "${BIDSQUARE_ACCESS_LOG}" bidsquare_query_free
+    ErrorLog "${BIDSQUARE_ERROR_LOG}"
+    # Configure certificate issuance/renewal with the provider first. If its
+    # HTTP-01 challenge needs a path exception, review that before this redirect.
+    Redirect permanent / https://${BIDSQUARE_HOST}/
+</VirtualHost>
+
+<VirtualHost *:443>
+    ServerName ${BIDSQUARE_HOST}
+    DocumentRoot "${BIDSQUARE_ROOT}/public"
+    CustomLog "${BIDSQUARE_ACCESS_LOG}" bidsquare_query_free
+    ErrorLog "${BIDSQUARE_ERROR_LOG}"
+
+    SSLEngine on
+    SSLProtocol -all +TLSv1.2 +TLSv1.3
+    SSLCertificateFile "${BIDSQUARE_CERT}"
+    SSLCertificateKeyFile "${BIDSQUARE_KEY}"
+
+    # Keep source, .env, generated files and upload storage off the web.
+    <Directory "${BIDSQUARE_ROOT}">
+        AllowOverride None
+        Require all denied
+    </Directory>
+
+    <Directory "${BIDSQUARE_ROOT}/public">
+        Options -Indexes -Includes -ExecCGI -FollowSymLinks -SymLinksIfOwnerMatch -MultiViews
+        AllowOverride None
+        Require all granted
+        DirectoryIndex index.php
+        FallbackResource /index.php
+
+        # Only the existing front controller is executable through PHP-FPM.
+        <Files "index.php">
+            SetHandler "proxy:unix:${BIDSQUARE_PHP_SOCKET}|fcgi://localhost/"
+        </Files>
+        <FilesMatch "(?i)^(?!index\.php$).*\.(?:php[0-9]*|phps|phtml|phar)$">
+            Require all denied
+        </FilesMatch>
+        <FilesMatch "(^\.|\.(?:env|ini|log|sql|bak|conf)$)">
+            Require all denied
+        </FilesMatch>
+    </Directory>
+
+    <LocationMatch "(^|/)\.">
+        Require all denied
+    </LocationMatch>
+    <LocationMatch "(?i)^/(?!index\.php$).*\.(?:php[0-9]*|phps|phtml|phar)(?:/|$)">
+        Require all denied
+    </LocationMatch>
+
+    # Enforce actual byte limits before PHP processes multipart input.
+    # Application validation separately enforces image content and 5,000,000 B.
+    # THE_REQUEST retains the original request target through FallbackResource's
+    # internal redirect to index.php; a Location-only limit could be lost there.
+    LimitRequestBody 1048576
+    <If "%{REQUEST_METHOD} == 'POST' && %{THE_REQUEST} =~ m#^POST (?:/admin)?/products/images/add(?:[?][^ ]*)? HTTP/[0-9.]+$#">
+        LimitRequestBody 6291456
+    </If>
+    ErrorDocument 413 "Request too large."
+
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # Enable HSTS only after the real HTTPS origin and renewal are verified.
+    # Header always set Strict-Transport-Security "max-age=31536000"
+
+    # The provider must create the protected log destinations and retention,
+    # and review error/proxy/WAF logs too: this access format does not control
+    # extra server modules or upstream logging. Keep verbose trace logs off.
+</VirtualHost>

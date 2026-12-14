@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="title description">
+  <title id="title">Drawstring bucket bag - demo illustration</title>
+  <desc id="description">Original code-drawn demo illustration of a teal drawstring bucket bag with a long strap. Not a product photograph.</desc>
+  <rect width="800" height="600" fill="#EAF3F2"/>
+  <ellipse cx="400" cy="285" rx="195" ry="180" fill="#D6E9E5"/>
+  <rect x="40" y="32" width="202" height="30" rx="15" fill="#fff"/>
+  <text x="57" y="51" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#466071">BIDSQUARE / DEMO</text>
+  <ellipse cx="400" cy="456" rx="150" ry="13" fill="#BFCECA"/>
+  <path d="M314 285 C274 220 522 192 511 284 L488 420 Q400 449 312 420 Z" fill="#44847D" stroke="#2F615D" stroke-width="5"/>
+  <path d="M315 285 Q412 319 510 285 L504 327 Q409 360 307 327 Z" fill="#69A39A"/>
+  <path d="M323 302 Q410 333 502 302 M329 319 Q411 348 499 319" fill="none" stroke="#C1D8CC" stroke-width="5"/>
+  <path d="M320 301 C274 338 271 413 301 438 M505 301 C548 341 546 412 515 438" fill="none" stroke="#315C5A" stroke-width="11"/>
+  <circle cx="320" cy="302" r="10" fill="#D7B876"/>
+  <circle cx="505" cy="302" r="10" fill="#D7B876"/>
+  <path d="M391 341 L409 341 L409 407 L391 407 Z" fill="#D6B77D"/>
+  <text x="43" y="548" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#18394A">Drawstring bucket bag</text>
+  <rect x="570" y="543" width="188" height="27" rx="13" fill="#fff"/>
+  <text x="585" y="561" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#456476">DEMO ILLUSTRATION</text>
+</svg>

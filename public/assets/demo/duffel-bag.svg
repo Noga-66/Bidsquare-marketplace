@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="title description">
+  <title id="title">Weekend duffel bag - demo illustration</title>
+  <desc id="description">Original code-drawn demo illustration of a blue weekend duffel bag with handles. Not a product photograph.</desc>
+  <rect width="800" height="600" fill="#EDF3F7"/>
+  <ellipse cx="400" cy="285" rx="195" ry="180" fill="#D9E7F0"/>
+  <rect x="40" y="32" width="202" height="30" rx="15" fill="#fff"/>
+  <text x="57" y="51" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#466071">BIDSQUARE / DEMO</text>
+  <ellipse cx="400" cy="455" rx="175" ry="13" fill="#C4CFD6"/>
+  <path d="M320 260 C320 197 480 197 480 260 M348 257 C348 218 452 218 452 257" fill="none" stroke="#344F67" stroke-width="14" stroke-linecap="round"/>
+  <path d="M260 285 Q400 248 540 285 L526 414 Q400 449 274 414 Z" fill="#527995" stroke="#304F66" stroke-width="5"/>
+  <path d="M276 296 Q400 267 524 296" fill="none" stroke="#8EADC0" stroke-width="7"/>
+  <path d="M290 319 L510 319" stroke="#D4B978" stroke-width="7"/>
+  <rect x="382" y="307" width="36" height="22" rx="5" fill="#D4B978"/>
+  <path d="M281 302 Q248 340 263 391 L291 399 M519 302 Q552 340 537 391 L509 399" fill="none" stroke="#304F66" stroke-width="9"/>
+  <circle cx="282" cy="352" r="8" fill="#D4B978"/>
+  <circle cx="518" cy="352" r="8" fill="#D4B978"/>
+  <text x="43" y="548" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#18394A">Weekend duffel bag</text>
+  <rect x="570" y="543" width="188" height="27" rx="13" fill="#fff"/>
+  <text x="585" y="561" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#456476">DEMO ILLUSTRATION</text>
+</svg>

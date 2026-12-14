@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="title description">
+  <title id="title">Structured satchel bag - demo illustration</title>
+  <desc id="description">Original code-drawn demo illustration of a structured forest-green satchel bag. Not a product photograph.</desc>
+  <rect width="800" height="600" fill="#EEF3ED"/>
+  <ellipse cx="400" cy="285" rx="195" ry="180" fill="#DCE9DB"/>
+  <rect x="40" y="32" width="202" height="30" rx="15" fill="#fff"/>
+  <text x="57" y="51" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#466071">BIDSQUARE / DEMO</text>
+  <ellipse cx="400" cy="456" rx="155" ry="13" fill="#C4CEC5"/>
+  <path d="M350 244 C350 174 450 174 450 244" fill="none" stroke="#654A37" stroke-width="14" stroke-linecap="round"/>
+  <path d="M288 260 L512 260 L535 420 Q400 451 265 420 Z" fill="#496A56" stroke="#2F4938" stroke-width="5"/>
+  <path d="M288 264 L512 264 L493 342 Q400 372 307 342 Z" fill="#5F8065" stroke="#2F4938" stroke-width="4"/>
+  <path d="M307 342 Q400 370 493 342 L482 393 Q400 420 318 393 Z" fill="#3E5F4A"/>
+  <path d="M327 342 L327 396 M473 342 L473 396" stroke="#D0B278" stroke-width="8"/>
+  <rect x="315" y="376" width="22" height="30" rx="5" fill="#D0B278"/>
+  <rect x="463" y="376" width="22" height="30" rx="5" fill="#D0B278"/>
+  <circle cx="326" cy="389" r="4" fill="#465C49"/>
+  <circle cx="474" cy="389" r="4" fill="#465C49"/>
+  <text x="43" y="548" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#18394A">Structured satchel bag</text>
+  <rect x="570" y="543" width="188" height="27" rx="13" fill="#fff"/>
+  <text x="585" y="561" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#456476">DEMO ILLUSTRATION</text>
+</svg>

@@ -7,10 +7,13 @@ BidSquare is an academic PHP 8.0+ and MySQL/MariaDB marketplace using vanilla Ja
 <img width="1847" height="960" alt="Screenshot 2026-12-14 184754" src="https://github.com/user-attachments/assets/fa96f083-5f79-41e3-a6b6-81cf5e2bae4f" />
 
 
+
 <img width="1845" height="952" alt="Screenshot 2026-12-14 184810" src="https://github.com/user-attachments/assets/5fbf2760-da0c-4a71-9a68-3cbbc3068016" />
 
 
+
 <img width="1841" height="957" alt="Screenshot 2026-12-14 184822" src="https://github.com/user-attachments/assets/122e1eed-2d16-4698-8858-8433aaca8b21" />
+
 
 
 <img width="1852" height="957" alt="Screenshot 2026-12-14 184956" src="https://github.com/user-attachments/assets/91ccb9d3-f3ce-40a1-9cba-7e737d6f5c5f" />

@@ -2,25 +2,7 @@
 
 BidSquare is an academic PHP 8.0+ and MySQL/MariaDB marketplace using vanilla JavaScript and Egyptian pounds (EGP). Source now covers catalog/moderation, auctions, fixed-price checkout and stock reservations, simulated payments, shipment tracking, role dashboards, watchlists, saved searches, seller reviews, in-app notifications, disputes/returns, and administrator audit/reporting tools. The local target is 64-bit PHP 8.0.30, MariaDB 10.4.32, and Apache through XAMPP.
 
-**Authorized local suites completed on 2026-12-13: 295 cases/checks passed, zero failures or skipped cases in the final runs.** Coverage includes services, concurrency, HTTP/security, password reset, auction alerts, Chrome UI and the actual maintenance CLI lifecycle/replay on guarded fixtures. Existing-schema verification matched migrations 001 through 008 and 28 tables; no migration was rerun. Enabled private uploads, Apache/deployment permissions, HTTPS and scheduling remain separate gates. The historical locally approved storage exception is unchanged; test HTTP servers forced uploads off. No real delivery fee schedule was activated. See [TESTING.md](TESTING.md) for exact coverage and limitations; this is not a production-readiness claim.
-
-<img width="1847" height="960" alt="Screenshot 2026-12-14 184754" src="https://github.com/user-attachments/assets/fa96f083-5f79-41e3-a6b6-81cf5e2bae4f" />
-
-
-
-<img width="1845" height="952" alt="Screenshot 2026-12-14 184810" src="https://github.com/user-attachments/assets/5fbf2760-da0c-4a71-9a68-3cbbc3068016" />
-
-
-
-<img width="1841" height="957" alt="Screenshot 2026-12-14 184822" src="https://github.com/user-attachments/assets/122e1eed-2d16-4698-8858-8433aaca8b21" />
-
-
-
-<img width="1852" height="957" alt="Screenshot 2026-12-14 184956" src="https://github.com/user-attachments/assets/91ccb9d3-f3ce-40a1-9cba-7e737d6f5c5f" />
-
-
-
-
+**Current local verification (2026-12-20):** unit/template 80/80, service integration 43/43, concurrency 27/27, marketplace HTTP 116/116, security 47/47, auction alerts 36/36, reset HTTP 16/16, and HTTP boundaries 15/15. Read-only schema verification matched 28 tables and migrations 001–008; PHP lint passed 161 files and JavaScript syntax checks passed eight files. The managed runner could not refresh Chrome tests with the normal sandbox; historical browser results and their runner limits are documented in [TESTING.md](TESTING.md). No migration ran or original business row was changed. Enabled private uploads, Apache/deployment permissions, HTTPS, scheduling, and payments remain separate gates; this is not a production-readiness claim.
 
 ## Local setup
 
@@ -34,7 +16,7 @@ See [USER_GUIDE.md](USER_GUIDE.md) for role workflows, [IMPLEMENTATION_PLAN.md](
 
 The website's `/help` page explains buying, bidding, selling, reviews, cases and account recovery. See [REVIEW_NOTES.md](REVIEW_NOTES.md) for the latest source repairs and outstanding website/operational requirements.
 
-The owner now intends a real public store and has no domain, hosting or merchant account yet. [PUBLIC_LAUNCH.md](PUBLIC_LAUNCH.md) lists the exact host, payment, catalog and operator inputs; [APACHE_DEPLOYMENT_REVIEW.md](APACHE_DEPLOYMENT_REVIEW.md) records the current local Apache/TLS/task findings. The test database already has 27 active trial governorate fees (EGP80-140). These are not confirmed public shipping tariffs. Product212's EGP820,000.00 and description are demo data, not a verified valuation or material claim.
+The owner now intends a real public store and has no domain, hosting or merchant account yet. [PUBLIC_LAUNCH.md](PUBLIC_LAUNCH.md) lists the exact host, payment, catalog and operator inputs; [FINAL_PROJECT_REVIEW.md](FINAL_PROJECT_REVIEW.md) records the current local verification and Apache limitations. The test database already has 27 active trial governorate fees (EGP80-140). These are not confirmed public shipping tariffs. Product212's EGP820,000.00 and description are demo data, not a verified valuation or material claim.
 
 ## Security and design
 

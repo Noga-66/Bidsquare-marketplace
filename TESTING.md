@@ -1,5 +1,43 @@
 # Testing Record
 
+## Administrator 9 sign-in rate-limit investigation - 2026-12-20
+
+Read-only inspection at 14:46:37 UTC confirmed user 9 is active with admin/buyer roles and auth_version 3. The password-reset completion audit is at 14:41:45 UTC and the reset record is consumed. The localhost login-IP bucket reached five attempts in a 900-second window and started a 900-second block at 14:42:41 UTC, expiring at 14:57:41 UTC (16:57:41 Africa/Cairo). User 9 had no separate login-email bucket; the IP-first denial prevents credential verification and creation of a new email bucket. Reset-purpose buckets were not blocked. The source maps this exact message to HTTP 429, and health reports application/database OK. Existing private error logs contained no new December 20 runtime error. The original attempts' submitted credentials were not inspected; this investigation cannot validate the user's new password.
+
+No application defect was reproduced and no live rate-limit counter, password, role, APP_KEY, policy setting or original business record was changed. The supported recovery is natural expiry, followed by one login using admin.demo@example.invalid and the newly chosen password. Resetting again does not clear a source block. Added five isolated database regressions covering shared-IP denial across accounts, no new email bucket for a blocked source, preservation of the block after reset, non-extension on retries, and successful reset-password login after expiry. Only those synthetic bucket times were advanced, under a fresh per-run key; the real localhost bucket was untouched. Security suite: 52 passed, exit 0 (marker sec_1d02e18438d2a55a); dependency-free suite: 80 passed, zero failed; modified PHP test lint passed. Fixture financial/audit history was retained.
+
+## Comprehensive final audit - 2026-12-20
+
+Fresh authorized local results against the existing `bidsquare_test` database: `tests/run.php` **80/80**, integration **43/43**, concurrency **27/27**, HTTP marketplace **116/116**, security **47/47**, auction alerts **36/36 with zero skips**, reset HTTP **16/16**, HTTP boundaries **15/15**, and read-only schema verification **28 tables / migrations 001-008**. PHP lint passed 161 project files, both PowerShell harnesses parsed, and all eight JavaScript files passed `node --check`. No migration or original-row mutation occurred.
+
+The PHP development server is left running at `http://127.0.0.1:8080` with process-only `DB_NAME=bidsquare_test` and `APP_URL` overrides. Health, home, products, login, registration, help, static CSS, and a controlled unknown route returned expected 200/404 responses. The worker argument/lock checks passed; its global lifecycle stage safely skipped because unrelated alert candidates could enter its processing window.
+
+`tests/runtime-inventory.php --verify` remains a deliberate read-only failure for pre-baseline changes in products, auctions, and orders. Read-only row and audit inspection traced them to orders 484-487, bids 84-86, and the recorded expiry of order 38. No original row was restored, deleted, or rewritten.
+
+The browser harnesses now use Chrome's normal sandbox and no longer expose a no-sandbox option. This managed Windows runner cannot execute sandboxed headless Chrome because GPU initialization exits before a DevTools page target is available; its `AllSigned` policy also blocks unsigned PowerShell harnesses. The earlier 47-commerce and 61-responsive results were real loopback Chrome runs made with a temporary no-sandbox accommodation and remain historical evidence only. No new secure-sandbox browser pass is claimed; a supported signed/sandboxed runner is required to refresh it.
+
+## SW302 rubric follow-up and live Chrome upload/AJAX - 2026-12-20
+
+The previous Chrome PNG failure was a test assertion problem. Read-only database and audit inspection found several prior browser fixtures with `catalog.product_image_added` events and stored PNG metadata, even though those runs reported a failed PNG assertion. The earlier assertion combined the visible flash with an exact rendered status phrase. The harness now checks the flash and the persisted product status (`pending_review`) through its fixture-only read path. No application validation or security rule was changed.
+
+The current Chrome 159 process in the managed Windows runner cannot complete `Page.enable` with its normal renderer sandbox: the DevTools endpoint starts but page commands time out. The browser harnesses now use Chrome's normal sandbox and no longer expose a no-sandbox option. The managed runner cannot complete sandboxed page automation because GPU initialization exits before a DevTools target, and its AllSigned policy blocks unsigned PowerShell harnesses. Only historical loopback results used the temporary runner accommodation.
+
+Historical `tests/browser-commerce.ps1 -AllowTestWrites` execution completed **47 passed, zero failed** with the temporary runner accommodation and its uniquely marked fixture cleanup succeeded. Real Chrome and the PHP development server verified seller PNG upload, administrator display through the protected image route, text-file rejection, removal, a valid PNG at exactly 5,000,000 bytes, rejection at 5,000,001 bytes, five accepted images, and server-side rejection of a crafted sixth upload. Database inspection confirmed exact stored byte size, dimensions and image counts. The same browser run verified catalog AJAX search and result updates without replacing the document, saved-search deletion without navigation, and administrator archive updating one row without navigation.
+
+Historical `tests/browser-ui.ps1` execution completed **61 passed, zero failed** with the temporary runner accommodation at 320, 390, 768 and 1366px. `tests/run.php` completed **80 passed, zero failed**. Read-only `bin/verify-schema.php --verify` matched all 28 tables and migration prefix 001-008. No migration ran.
+
+The original-row inventory still reports changes in `products`, `auctions` and `orders`; this is not a test-fixture failure and no original record was changed during this follow-up. Read-only inspection traced the post-baseline changes to recorded activity:
+
+- Original products 195, 205, 209 and 212 were involved in orders 484-487. Orders 484, 486 and 487 were paid; their quantities explain the current stock reductions for products 195, 209 and 212. Order 485 expired; product 205 remains at stock 100.
+- Original auctions 6, 20 and 21 have accepted bids 85, 84 and 86 respectively, which match their current prices and update times.
+- Original order 38 expired at its auction payment deadline. Its `order.expired` audit event, product 219 archive, and auction 14 end update share the same timestamp, 2026-12-13 22:47:03 UTC.
+
+The inventory baseline stores only table counts, maximum IDs and aggregate hashes, so it cannot reconstruct every original field value from the capture time. The related orders, bids and audit events explain the changes observed. Existing financial and audit history was preserved; no record was restored, deleted or rewritten. Newly created fixtures from the successful Chrome run were scoped by unique marker and cleaned, with history retained.
+
+The checked-out application is currently demonstrated through the previously approved PHP development server. Read-only Apache inspection found the running XAMPP instance still serves its XAMPP welcome page, and `/health` is unavailable there. Current process-owner lookup was denied to the inspecting account. The upload directory ACL still contains inherited Modify entries, including unresolved SIDs. The development-server upload and removal passed under the sandbox account, whose group has Modify access. No ACL, Apache configuration, `.env`, service, scheduled task or persistent setting changed. Apache upload identity and access remain unverified and require a separate approved storage plan if Apache is selected for demonstration.
+
+These results support a **20/20 local discussion estimate** in `RUBRIC_REVIEW.md`; they do not establish public-host readiness.
+
 ## Catalog recovery and category navigation - 2026-12-14
 
 Catalog branch, category-list, and parent-breadcrumb links now refresh their query parameters from the current filter form, so a search or sort change is retained when navigating into another category without carrying the old category or page number. Successful AJAX searches remove server-rendered catalog validation notices; notices in the results region continue to clear on successful retry. Added focused PHP-template and Chrome regressions and the [SW3 demonstration guide](./SW3-DEMO.md).

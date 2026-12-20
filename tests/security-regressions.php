@@ -105,7 +105,37 @@ try {
     securityReject(function() use($resets,$token,$newPassword): void {$resets->complete($token,$newPassword);},AuthValidationException::class,'Consumed reset token is single use');
     securityReject(function() use($resets,$sibling,$newPassword): void {$resets->complete($sibling,$newPassword);},AuthValidationException::class,'Successful reset invalidates other outstanding links');
     securityCheck((int)Store::one($pdo,'SELECT COUNT(*) AS n FROM password_reset_tokens WHERE user_id=? AND used_at IS NULL',array($ids['buyer']))['n']===0,'Only consumed hashed reset records remain');
-    unset($token,$sibling,$expired,$password,$newPassword);
+    // Exercise reset during a shared-IP block using only this run's private fixture key.
+    $lockedEmail=$marker.'_locked@example.invalid';
+    $ipHash=LoginRateLimiter::bucketHash($testKey,'login','ip:192.0.2.42');
+    $emailHash=LoginRateLimiter::bucketHash($testKey,'login','email:'.$lockedEmail);
+    $readIp=function() use($pdo,$ipHash): array {
+        return Store::one($pdo,'SELECT attempts,window_started_at,blocked_until FROM auth_rate_limits WHERE scope=? AND bucket_hash=?',array('login_ip',$ipHash));
+    };
+    $blockedState=$readIp();
+    try {$auth->login($buyerEmail,$newPassword,'192.0.2.42'); securityCheck(false,'Shared-IP block rejected');}
+    catch(AuthValidationException $error) {securityCheck($error->getMessage()===AuthenticationService::RATE_LIMIT_ERROR,
+        'A shared-IP block rejects another account even with its correct reset password');}
+    securityCheck(Store::one($pdo,'SELECT attempts FROM auth_rate_limits WHERE scope=? AND bucket_hash=?',
+        array('login_email',LoginRateLimiter::bucketHash($testKey,'login','email:'.$buyerEmail)))===null,
+        'Blocked source creates no new email bucket for the other account');
+    $lockedToken=securityToken($pdo,$ids['locked']);
+    $resets->complete($lockedToken,$newPassword);
+    securityCheck($readIp()===$blockedState,'Password reset preserves an active source block');
+    try {$auth->login($lockedEmail,$newPassword,'192.0.2.42'); securityCheck(false,'Post-reset block rejected');}
+    catch(AuthValidationException $error) {securityCheck($error->getMessage()===AuthenticationService::RATE_LIMIT_ERROR
+        && $readIp()===$blockedState,'Retries with a reset password neither bypass nor extend the block');}
+    // Advance only these synthetic buckets past the window and block boundaries.
+    foreach(array(array('login_ip',$ipHash),array('login_email',$emailHash)) as $bucket) {
+        Store::statement($pdo,'UPDATE auth_rate_limits SET window_started_at=DATE_SUB(UTC_TIMESTAMP(),INTERVAL 901 SECOND), '
+            .'blocked_until=CASE WHEN blocked_until IS NULL THEN NULL ELSE DATE_SUB(UTC_TIMESTAMP(),INTERVAL 1 SECOND) END '
+            .'WHERE scope=? AND bucket_hash=?',$bucket);
+    }
+    securityCheck((int)$auth->login($lockedEmail,$newPassword,'192.0.2.42')['id']===$ids['locked']
+        && Store::one($pdo,'SELECT attempts FROM auth_rate_limits WHERE scope=? AND bucket_hash=?',array('login_ip',$ipHash))===null
+        && Store::one($pdo,'SELECT attempts FROM auth_rate_limits WHERE scope=? AND bucket_hash=?',array('login_email',$emailHash))===null,
+        'Expired block permits the reset password and successful login clears both fixture buckets');
+    unset($token,$sibling,$expired,$lockedToken,$password,$newPassword);
 
     $stage = 'catalog and profile regressions';
     $categories = new CategoryService($db); $products = new ProductListingService($db); $community=new CommunityService($db); $admin=new DashboardService($db);

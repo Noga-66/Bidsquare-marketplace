@@ -10,7 +10,9 @@ require __DIR__ . '/concurrency-marketplace.php';
 use BidSquare\Repositories\MarketplaceRepository as Store;
 use BidSquare\Services\AuctionService;
 use BidSquare\Services\OrderService;
+use BidSquare\Services\ProductImageService;
 use BidSquare\Services\ProductListingService;
+use BidSquare\Support\Logger;
 
 function browserFixtureReply(array $payload): void { fwrite(STDOUT, json_encode($payload, JSON_THROW_ON_ERROR) . "\n"); fflush(STDOUT); }
 function browserFixtureInput(): ?array {
@@ -38,12 +40,14 @@ try {
     $products = new ProductListingService($database); $auctions = new AuctionService($database); $orders = new OrderService($database);
     $fixed = concurrencyFixed($products, $fixtures['users']['seller'], $fixtures['users']['admin'], $fixtures['category'], $fixtures['marker'], 'browser-fixed', 5);
     $fixtures['products'][] = $fixed; $fixtures['fixed'] = $fixed;
+    $ajaxProduct = concurrencyFixed($products, $fixtures['users']['seller'], $fixtures['users']['admin'], $fixtures['category'], $fixtures['marker'], 'browser-ajax', 2);
+    $fixtures['products'][] = $ajaxProduct; $fixtures['ajax'] = $ajaxProduct;
     $auction = concurrencyAuction($products, $auctions, $pdo, $fixtures['users']['seller'], $fixtures['users']['admin'], $fixtures['category'], $fixtures['marker'], 'browser-auction');
     $fixtures['auctions'][] = $auction;
     $fixtures['products'][] = (int)Store::one($pdo, 'SELECT product_id FROM auctions WHERE id=?', array($auction))['product_id'];
     $buyerEmail = $fixtures['marker'] . '_buyer@example.invalid';
     browserFixtureReply(array('ok' => true, 'marker' => $fixtures['marker'], 'fixed' => $fixed, 'auction' => $auction,
-        'category' => $fixtures['category'], 'region' => $fixtures['region'], 'buyer_email' => $buyerEmail,
+        'ajax' => $ajaxProduct, 'category' => $fixtures['category'], 'region' => $fixtures['region'], 'buyer_email' => $buyerEmail,
         'admin_email' => $fixtures['marker'] . '_admin@example.invalid', 'seller_email' => $fixtures['marker'] . '_seller@example.invalid'));
     while (($input = browserFixtureInput()) !== null) {
         $action = $input['action'] ?? '';
@@ -67,6 +71,12 @@ try {
             $order['reviews'] = (int)Store::one($pdo, 'SELECT COUNT(*) AS n FROM reviews WHERE order_id=?', array($orderId))['n'];
             $order['stock'] = $stock;
             browserFixtureReply(array('ok' => true, 'order' => $order));
+        } elseif ($action === 'inspect-images') {
+            $productId = (int)($input['product'] ?? 0);
+            if (!in_array($productId, $fixtures['products'], true)) { throw new RuntimeException('Unscoped image inspection.'); }
+            $images = Store::all($pdo, 'SELECT byte_size,width,height FROM product_images WHERE product_id=? ORDER BY position,id', array($productId));
+            $product = Store::one($pdo, 'SELECT status FROM products WHERE id=?', array($productId));
+            browserFixtureReply(array('ok' => true, 'count' => count($images), 'images' => $images, 'status' => $product['status'] ?? null));
         } else { throw new RuntimeException('Unknown fixture action.'); }
     }
     $exit = 0;
@@ -89,7 +99,12 @@ try {
                 }
             }
             foreach ($fixtures['auctions'] as $id) { Store::statement($pdo, 'UPDATE auctions SET status="cancelled",finalized_at=COALESCE(finalized_at,UTC_TIMESTAMP()) WHERE id=? AND status IN ("scheduled","active")', array($id)); }
-            foreach ($fixtures['products'] as $id) { Store::statement($pdo, 'UPDATE products SET status="archived" WHERE id=? AND reserved_quantity=0', array($id)); }
+            $imageService = new ProductImageService($database, dirname(__DIR__) . '/storage/uploads/products', new Logger(dirname(__DIR__) . '/storage/logs'), true);
+            foreach ($fixtures['products'] as $id) {
+                $images = Store::all($pdo, 'SELECT id FROM product_images WHERE product_id=? ORDER BY id', array($id));
+                foreach ($images as $image) { $imageService->remove($fixtures['users']['admin'], $id, (int)$image['id'], true); }
+                Store::statement($pdo, 'UPDATE products SET status="archived" WHERE id=? AND reserved_quantity=0', array($id));
+            }
             if (isset($fixtures['category'])) { Store::statement($pdo, 'UPDATE categories SET is_active=0 WHERE id=?', array($fixtures['category'])); }
             if (isset($fixtures['region'])) { Store::statement($pdo, 'UPDATE delivery_regions SET is_active=0 WHERE id=? AND name=?', array($fixtures['region'], 'Browser Egypt ' . $fixtures['marker'])); }
             foreach ($fixtures['users'] as $id) { Store::statement($pdo, 'UPDATE users SET status="deactivated",auth_version=auth_version+1 WHERE id=?', array($id)); }

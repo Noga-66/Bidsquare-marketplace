@@ -4,6 +4,16 @@ BidSquare is an academic PHP 8.0+ and MySQL/MariaDB marketplace using vanilla Ja
 
 **Current local verification (2026-12-20):** unit/template 80/80, service integration 43/43, concurrency 27/27, marketplace HTTP 116/116, security 47/47, auction alerts 36/36, reset HTTP 16/16, and HTTP boundaries 15/15. Read-only schema verification matched 28 tables and migrations 001–008; PHP lint passed 161 files and JavaScript syntax checks passed eight files. The managed runner could not refresh Chrome tests with the normal sandbox; historical browser results and their runner limits are documented in [TESTING.md](TESTING.md). No migration ran or original business row was changed. Enabled private uploads, Apache/deployment permissions, HTTPS, scheduling, and payments remain separate gates; this is not a production-readiness claim.
 
+<img width="1787" height="956" alt="Screenshot 2026-12-20 202645" src="https://github.com/user-attachments/assets/6cb6f9cb-20f0-4b0d-abf5-fc3339cc8586" />
+
+
+<img width="1787" height="955" alt="Screenshot 2026-12-20 202702" src="https://github.com/user-attachments/assets/1c960753-d6d4-4381-902f-2d13f9e4affc" />
+
+
+<img width="1791" height="953" alt="Screenshot 2026-12-20 202726" src="https://github.com/user-attachments/assets/be02788b-73b7-4d1a-ba01-8a32222a63e8" />
+
+
+
 ## Local setup
 
 Follow [INSTALLATION.md](INSTALLATION.md) for exact XAMPP configuration, environment setup, migration preflight, first-administrator provisioning, and local run commands. Keep `.env` private. Never expose `storage/` through Apache.
